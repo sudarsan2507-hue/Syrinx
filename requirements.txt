@@ -5,5 +5,9 @@ scikit-learn
 joblib
 pyserial
 
+# train.py and evaluate.py (plots and confusion matrix)
+matplotlib
+seaborn
+
 # tests
 pytest
