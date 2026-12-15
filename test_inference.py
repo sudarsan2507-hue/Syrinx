@@ -78,7 +78,12 @@ def test_empty_array_is_rejected():
 def clf():
     if not os.path.exists(MODEL_PATH):
         pytest.skip(f"{MODEL_PATH} missing -- run: python train_model.py")
-    return Classifier(MODEL_PATH)
+    c = Classifier(MODEL_PATH)
+    # Classifier warms up numba on a daemon thread. If the test run ends while
+    # that thread is still compiling, the interpreter can abort on exit
+    # ("terminate called without an active exception"), so wait for it here.
+    assert c.warm.wait(timeout=120), "classifier warm-up did not finish"
+    return c
 
 
 def test_prediction_is_a_known_class(clf):
